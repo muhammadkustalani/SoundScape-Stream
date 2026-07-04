@@ -7,6 +7,7 @@ declare namespace YT {
     setVolume(volume: number): void;
     getCurrentTime(): number;
     getDuration(): number;
+    loadVideoById(videoId: string): void;
     destroy(): void;
   }
   enum PlayerState {

@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import { PlayerProvider } from "@/context/PlayerContext";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { BottomPlayer } from "@/components/layout/BottomPlayer";
+import { MobileTabNav } from "@/components/layout/MobileTabNav";
 import Home from "@/pages/home";
 import Search from "@/pages/search";
 
@@ -14,29 +15,32 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <div className="flex h-[calc(100vh-90px)] w-full overflow-hidden bg-black text-white">
+    <div className="flex w-full overflow-hidden bg-black text-white h-[calc(100vh-56px)] md:h-[calc(100vh-90px)]">
       <Sidebar />
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/search" component={Search} />
-        <Route component={NotFound} />
-      </Switch>
+      <main className="flex-1 overflow-hidden">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/search" component={Search} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
     </div>
   );
 }
 
 function App() {
   useEffect(() => {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.add("dark");
   }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <PlayerProvider>
-          <div className="h-screen w-full flex flex-col bg-black">
+          <div className="h-screen w-full flex flex-col bg-black overflow-hidden">
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <Router />
+              <MobileTabNav />
             </WouterRouter>
             <BottomPlayer />
           </div>

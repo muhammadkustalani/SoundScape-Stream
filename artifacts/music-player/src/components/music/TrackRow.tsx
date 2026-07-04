@@ -1,4 +1,4 @@
-import type { Track } from '@workspace/api-client-react/src/generated/api.schemas';
+import type { Track } from '@workspace/api-client-react';
 import { usePlayer } from '@/context/PlayerContext';
 import { Play, Pause } from 'lucide-react';
 

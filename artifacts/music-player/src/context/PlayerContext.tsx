@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react';
-import type { Track } from '@workspace/api-client-react/src/generated/api.schemas';
+import type { Track } from '@workspace/api-client-react';
 
 interface PlayerContextType {
   currentTrack: Track | null;
