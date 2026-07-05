@@ -1,6 +1,6 @@
+import { Link } from "wouter";
 import { TrackCard } from "@/components/music/TrackCard";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Music } from "lucide-react";
 import { useGetTrending, getGetTrendingQueryKey } from "@workspace/api-client-react";
 import type { Track } from "@workspace/api-client-react";
 
@@ -27,6 +27,15 @@ const STATIC_FALLBACK: Track[] = [
   { videoId: "y6120QOlsfU", title: "Sandstorm", channelName: "Darude", thumbnail: "https://i.ytimg.com/vi/y6120QOlsfU/hqdefault.jpg", duration: "3:44", viewCount: "620M views", publishedAt: "13 tahun yang lalu" },
 ];
 
+const GENRES = [
+  { label: "Pop",      query: "pop music",          from: "#ec4899", to: "#be185d" },
+  { label: "Dangdut",  query: "dangdut terbaru",     from: "#f97316", to: "#c2410c" },
+  { label: "Jazz",     query: "jazz music",          from: "#06b6d4", to: "#0e7490" },
+  { label: "Indie",    query: "indie music",         from: "#a855f7", to: "#7c3aed" },
+  { label: "Rock",     query: "rock music",          from: "#ef4444", to: "#b91c1c" },
+  { label: "Lain-lain",query: "hits musik populer",  from: "#64748b", to: "#334155" },
+];
+
 export default function Home() {
   const { data, isLoading } = useGetTrending({}, {
     query: {
@@ -36,40 +45,70 @@ export default function Home() {
     },
   });
 
-  const tracks = (data && data.length > 0) ? data : STATIC_FALLBACK;
-  const usingFallback = !data || data.length === 0;
+  const tracks = data && data.length > 0 ? data : STATIC_FALLBACK;
 
   return (
-    <div className="flex-1 h-full bg-gradient-to-b from-[#1e1e1e] to-black overflow-y-auto p-4 md:p-6 pb-4">
-      {/* Mobile header */}
-      <div className="flex items-center gap-2 mb-4 md:hidden">
-        <Music className="w-6 h-6 text-primary" />
-        <span className="text-white font-bold text-lg">Spotify Clone</span>
-      </div>
+    <div className="flex-1 h-full overflow-y-auto bg-gradient-to-b from-zinc-900 to-black">
+      <div className="p-4 md:p-6 space-y-8">
 
-      <div className="flex items-center justify-between mb-4 md:mb-6">
-        <h1 className="text-white text-2xl md:text-3xl font-bold">
-          {usingFallback && !isLoading ? "Musik Populer" : "Trending di Indonesia"}
-        </h1>
-      </div>
+        {/* ── Greeting ── */}
+        <div>
+          <h1 className="text-white text-2xl md:text-3xl font-black tracking-tight">
+            Selamat datang di Bunyi 🎵
+          </h1>
+          <p className="text-zinc-500 text-sm mt-1">Temukan musik yang pas buat suasana hatimu.</p>
+        </div>
 
-      {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-6">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div key={i} className="bg-[#181818] p-3 md:p-4 rounded-md">
-              <Skeleton className="w-full aspect-square rounded-md mb-3 bg-zinc-800" />
-              <Skeleton className="h-4 w-3/4 mb-2 bg-zinc-800" />
-              <Skeleton className="h-3 w-1/2 bg-zinc-800" />
+        {/* ── Genre Categories ── */}
+        <section>
+          <h2 className="text-white text-lg font-bold mb-3">Jelajahi Genre</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            {GENRES.map(({ label, query, from, to }) => (
+              <Link key={label} href={`/search?q=${encodeURIComponent(query)}`}>
+                <div
+                  className="relative h-20 md:h-24 rounded-xl overflow-hidden cursor-pointer hover:scale-[1.03] active:scale-[0.97] transition-transform duration-200 shadow-md"
+                  style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
+                >
+                  <span className="absolute inset-0 flex items-center justify-center text-white font-black text-base md:text-lg tracking-tight drop-shadow-md">
+                    {label}
+                  </span>
+                  <div
+                    className="absolute bottom-0 right-0 w-14 h-14 rounded-tl-3xl opacity-20"
+                    style={{ background: "rgba(255,255,255,0.3)" }}
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Trending ── */}
+        <section>
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-white text-lg font-bold">
+              {isLoading ? "Memuat…" : (data && data.length > 0 ? "Trending di Indonesia" : "Musik Populer")}
+            </h2>
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
+              {Array.from({ length: 10 }).map((_, i) => (
+                <div key={i} className="bg-zinc-900 p-3 rounded-xl">
+                  <Skeleton className="w-full aspect-square rounded-lg mb-3 bg-zinc-800" />
+                  <Skeleton className="h-4 w-3/4 mb-1.5 bg-zinc-800" />
+                  <Skeleton className="h-3 w-1/2 bg-zinc-800" />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-6">
-          {tracks.map((track) => (
-            <TrackCard key={track.videoId} track={track} queue={tracks} />
-          ))}
-        </div>
-      )}
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
+              {tracks.map(track => (
+                <TrackCard key={track.videoId} track={track} queue={tracks} />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

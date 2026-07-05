@@ -10,17 +10,21 @@ import { BottomPlayer } from "@/components/layout/BottomPlayer";
 import { MobileTabNav } from "@/components/layout/MobileTabNav";
 import Home from "@/pages/home";
 import Search from "@/pages/search";
+import Library from "@/pages/library";
+import Podcast from "@/pages/podcast";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <div className="flex w-full overflow-hidden bg-black text-white h-[calc(100vh-56px)] md:h-[calc(100vh-90px)]">
+    <div className="flex w-full overflow-hidden bg-black text-white h-[calc(100vh-120px)] md:h-[calc(100vh-90px)]">
       <Sidebar />
       <main className="flex-1 overflow-hidden">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/search" component={Search} />
+          <Route path="/library" component={Library} />
+          <Route path="/podcast" component={Podcast} />
           <Route component={NotFound} />
         </Switch>
       </main>
