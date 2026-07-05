@@ -1,0 +1,1 @@
+- [YouTube data fetching from Replit](youtube-replit-strategy.md) — YouTube's internal youtubei/v1 API works from Replit servers; Invidious/Piped are blocked or CORS-restricted.
